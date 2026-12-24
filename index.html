@@ -128,6 +128,7 @@ let S=fresh();try{const s=SHARED?null:JSON.parse(localStorage.getItem(KEY));if(v
 let future=[],mark='',travelling=false;
 const save=()=>{if(!travelling&&future.length&&JSON.stringify(S)!==mark)future.length=0;arrows();if(SHARED)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let hist=[];const remember=()=>{const s=JSON.stringify(S);if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>60)hist.shift()}arrows()};
+function forget(){hist.length=0;future.length=0;arrows()}
 function arrows(){const u=$('undo'),r=$('redo');u.classList.toggle('off',!hist.length);r.classList.toggle('off',!future.length)}
 let tab='base',sel=null,prop='w',playing=false,pos=0,ac,master;
 
@@ -488,14 +489,14 @@ async function saveCloud(name,asNew){name=name.trim();if(!name){say('이름을 �
 async function openMine(o,say_){const d=o.data||{},say=say_||(t=>{$('cmsg').textContent=t});if(picking)return;if(!valid(d.design)){say('이 오르골은 열 수 없어요.');return}
  const home=atHome(),cur=home?mine:S;if(hasWork(cur)&&!saved.some(x=>sameAs(x,cur))&&!sameAs(o,cur)&&!confirm('저장하지 않은 지금 작업이 사라져요. 이 오르골을 열까요?'))return;
  const target=fill(JSON.parse(JSON.stringify(d.design)));picking=true;say('여는 중…');
- if(!home){stop();remember();S=target;sel=null;tab='base';changed()}
+ if(!home){stop();forget();S=target;sel=null;tab='base';changed()}
  const sg=d.song||{},fileId=sg.fileId;song.mood=sg.mood==='orgel'?'orgel':'plain';
  try{if(sg.kind==='file'&&o.audio_path){const res=await fetch(audioURL(o.audio_path));if(!res.ok)throw 0;const ab=await res.arrayBuffer();fileBytes=ab;try{await store('readwrite',s=>s.put(ab,'song'))}catch(e){}
     song.name=String(sg.name||'음악');song.fileId=fileId;ticket++;buffer=trim(await decode(ab.slice(0)));notes=follow(buffer);song.kind='file';note='';saveSong();ui();drawDial()}
    else await choose(TUNES[sg.kind]?sg.kind:'star')}
  catch(e){await choose('star');alert('음악 파일은 불러오지 못했어요. 기본 노래로 열게요.');o=null}
  picking=false;say('');$('cloud').hidden=$('pick').hidden=true;
- if(home&&atHome()){const demoS=S;S=mine;remember();S=demoS}
+ if(home)forget();
  setCurrent(o?{id:o.id,name:o.name,audio_path:o.audio_path,fileId}:null);if(home)startAnim('go',target)}
 async function share(o){const{error}=await sb.from('orgels').update({shared:true}).eq('id',o.id);if(error){say('공유 링크를 만들지 못했어요.');return}
  await cloudUI();const url=HOME+'?o='+o.id,box=$('linkbox');box.hidden=false;$('link').value=url;$('link').select();
@@ -619,8 +620,7 @@ function startAnim(k,target){if(anim||!atHome())return;const g=hands[k];
 async function pickHandle(k){if(anim||picking||!atHome())return;
  if(k==='go'){picking=true;try{audio()}catch(e){}if(loading)await loading;picking=false;if(!atHome()||anim)return;
   if(saved.length)showPicker();else if(hasWork(mine))startAnim('go',mine);else $('note').textContent=user?'아직 이어서 만들 작업이 없어요':'로그인하면 저장한 오르골도 이어서 만들 수 있어요';return}
- if(hasWork(mine)&&!confirm('만들던 오르골을 지우고 새로 만들까요?'))return;
- if(hasWork(mine)){const demoS=S;S=mine;remember();S=demoS}setCurrent(null);startAnim('new',fresh())}
+ forget();setCurrent(null);startAnim('new',fresh())}
 for(const k of['new','go']){const b=$('h-'+k);b.onclick=()=>pickHandle(k);
  b.onpointerenter=e=>{if(e.pointerType==='mouse')over[k]=true};b.onpointerleave=()=>over[k]=false;b.onfocus=()=>{if(b.matches(':focus-visible'))over[k]=true};b.onblur=()=>over[k]=false}
 $('mylist').onclick=()=>{if(!anim)$('keep').onclick()};
@@ -660,7 +660,7 @@ function homeFrame(now){const dt=Math.min(.05,(now-lastNow)/1000||0);lastNow=now
  /* 8. 오르골이 돌기 시작한다 */
  pos+=dt*(t<1.75?.25:1.6);
  /* 장식이 사라지고 새 받침 또는 내 작품이 나타난다 */
- if(t>=1.95&&!A.swapped){A.swapped=true;S=A.target;buildBase();clampAll();refresh();key.visible=false}
+ if(t>=1.95&&!A.swapped){A.swapped=true;if(A.k==='new'){song.mood='plain';choose('star')}S=A.target;buildBase();clampAll();refresh();key.visible=false}
  const shrink=A.swapped?ease((t-1.95)/.4):1-ease((t-1.55)/.4);
  for(const gr of[items,turns]){gr.scale.setScalar(Math.max(.001,shrink));gr.position.y=S.base.h*(1-shrink)}
  base.scale.set(w/S.base.w,h/S.base.h,mix(A.demoB.d,A.target.base.d,sw)/S.base.d);
