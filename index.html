@@ -49,7 +49,7 @@ header>button{flex:none}.hbtn{display:flex;gap:6px;flex:none}header>button,.hbtn
 .modal a{color:var(--accent);font-size:13px}.modal input:not([type=range]){font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;-webkit-user-select:text;user-select:text}
 #cbody{display:flex;flex-direction:column;gap:10px}#cbody p,#cmsg{margin:0}#cbody h3{margin:6px 0 0;font-size:15px}.acts{display:flex;gap:6px;flex-wrap:wrap}button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
 #mine{display:flex;flex-direction:column;gap:8px}.item{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.item small{opacity:.7}
-body.view{grid-template:auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"head" "stage"}body.view #top,body.view #ctl,body.view #undo,body.view #keep,body.view #locked,body.view #tostart,body.view .line:has(#reset){display:none!important}body.view header h1{margin-right:auto}
+body.view{grid-template:auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"head" "stage"}body.view #top,body.view #ctl,body.view #undo,body.view #redo,body.view #keep,body.view #locked,body.view #tostart,body.view .line:has(#reset){display:none!important}body.view header h1{margin-right:auto}
 @media(max-width:420px){header h1{font-size:15px}}
 #intro{display:none}
 body.home{grid-template:minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"stage";padding:0}
@@ -73,16 +73,26 @@ body.busy #intro{pointer-events:none}body.busy #intro button{pointer-events:none
 body.entering>header,body.entering #top,body.entering #ctl,body.entering #view,body.entering #play,body.entering #dial,body.entering #hint{animation:enter .55s ease both}
 @keyframes enter{from{opacity:0}}
 @media(max-height:560px){#logo{top:12px}#intro h2{font-size:44px}#intro p{margin-top:4px;font-size:13px}.crank span{font-size:13px}}
+:where([data-tip]){position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;z-index:30;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font:12px/1.4 'Gowun Dodum',sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}
+@media(hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible}}[data-tip]:focus-visible::after{opacity:1;visibility:visible}
+.tipL[data-tip]::after{left:0;transform:none}.tipR[data-tip]::after{left:auto;right:0;transform:none}
+#view [data-tip]::after{top:50%;left:auto;right:calc(100% + 6px);transform:translateY(-50%)}#play[data-tip]::after{top:auto;bottom:calc(100% + 6px);left:0;transform:none}
+header .ic{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}.ic svg{width:24px;height:24px}.ic.off svg{opacity:.32}
+header h1{flex:1;text-align:center}
+.work{display:flex;align-items:center;gap:10px;text-align:left;padding:8px}.work img{width:96px;height:72px;flex:none;border-radius:8px;background:#f3e6cd}.work span{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}.work small{margin:0}
+#plist{display:flex;flex-direction:column;gap:8px}#pmsg{margin:0}
 </style></head><body class="home">
-<header><button id="undo">되돌리기</button><h1 id="title">나만의 오르골 공방</h1><div class="hbtn"><button id="keep">저장</button><button id="open">설정</button><button id="make" hidden>나도 만들기</button></div></header>
+<header><div class="hbtn"><button id="undo" class="ic tipL" aria-label="뒤로 가기" data-tip="뒤로 가기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><button id="redo" class="ic tipL" aria-label="앞으로 가기" data-tip="앞으로 가기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div><h1 id="title">나만의 오르골 공방</h1><div class="hbtn"><button id="keep" class="ic tipR" aria-label="저장" data-tip="저장"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="12.5" width="15" height="9" rx="1.5"/><path d="M1.5 12.5h17M7 17h6M17.5 17h2.5"/><circle cx="21.3" cy="17" r="1.5"/><path d="M8 8V2.5l6 1.3v5"/><circle cx="6.4" cy="8.3" r="1.6"/><circle cx="12.4" cy="9" r="1.6"/></svg></button><button id="open" class="ic tipR" aria-label="설정" data-tip="설정"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="6.5" cy="7.5" rx="4.5" ry="5"/><ellipse cx="17.5" cy="7.5" rx="4.5" ry="5"/><path d="M11 7.5h2M12 7.5V17M9 17h6v4H9z"/></svg></button><button id="make" hidden>나도 만들기</button></div></header>
 <div id="top"><div class="row" id="tabs"></div><div class="row" id="pal"></div></div>
 <main id="stage"><div id="intro"><div id="logo"><h2>ORGEL</h2><p>나만의 오르골 공방</p></div>
 <button id="mylist"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" fill="none" stroke="#a67c32" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="8" r="5.5"/><circle cx="7" cy="8" r="1.6"/><path d="M12.5 8H24M20 8v4.5M23.5 8v3"/></svg><span id="mylabel">로그인</span></button>
-<button class="crank" id="h-new" type="button"><i></i><span>새로 만들기</span></button><button class="crank" id="h-go" type="button"><i></i><span>이어서 만들기</span></button><p id="note" role="status"></p></div><div id="view"><button id="locked" hidden></button><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button></div><p id="hint" aria-live="polite"></p>
-<button id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+<button class="crank" id="h-new" type="button"><i></i><span>새로 만들기</span></button><button class="crank" id="h-go" type="button"><i></i><span>이어서 만들기</span></button><p id="note" role="status"></p></div><div id="view"><button id="locked" hidden></button><button data-tip="크게 보기" id="zin" aria-label="확대">＋</button><button data-tip="작게 보기" id="zout" aria-label="축소">－</button></div><p id="hint" aria-live="polite"></p>
+<button data-tip="재생" id="play" aria-label="재생"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
 <svg id="dial" viewBox="0 0 100 100" role="slider" tabindex="0" aria-label="태엽: 노래 위치" aria-valuemin="0"><circle class="face" cx="50" cy="50" r="46"/><circle class="track" cx="50" cy="50" r="38"/><circle id="arc" cx="50" cy="50" r="38" transform="rotate(-90 50 50)"/><text id="now" x="50" y="50">0:00</text><text id="total" x="50" y="65">0:00</text><g id="knob"><circle r="10"/><circle r="4"/></g></svg></main>
 <section id="ctl"><div class="row" id="props"></div><input type="range" id="slide"><div id="colors"></div><div id="songbox"></div><input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden><div class="row" id="acts"><button id="stand">받침대 빼기</button><button id="dir">방향 바꾸기</button><button id="lock">잠금</button><button id="dup">복제</button><button id="del">삭제</button><button id="done">선택 끝</button></div></section>
 <div id="ghost"></div>
+<div id="pick" class="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="ptitle"><h2 id="ptitle">무엇을 이어서 만들까요?</h2><div id="plist"></div><p id="pmsg" role="status"></p><button id="pclose">닫기</button></div></div>
 <div id="cloud" class="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="ctitle"><h2 id="ctitle">저장과 공유</h2><div id="cbody"></div><div id="linkbox" hidden><input id="link" readonly aria-label="공유 링크"></div><p id="cmsg" role="status"></p><button id="cclose">닫기</button></div></div>
 <div id="locks" class="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="ltitle"><h2 id="ltitle">잠긴 것</h2><small>잠금을 풀면 다시 선택하고 옮길 수 있어요.</small><div id="llist"></div><button id="unall">모두 풀기</button><button id="lclose">닫기</button></div></div>
 <div id="settings" class="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="stitle">
@@ -115,8 +125,10 @@ const fresh=()=>({base:{type:'cyl',w:4.6,d:4.6,h:1.6,r:.15,c:WOOD['참나무']},
 const valid=s=>s&&s.base&&BASES[s.base.type]&&Array.isArray(s.items)&&s.items.every(i=>SHAPES[i.t]||PARTS[i.t]);
 const fill=s=>{s.discs=s.discs||[];s.track=s.track||null;for(const i of s.items){i.on=i.on||'base';i.u=i.u||0}return s};
 let S=fresh();try{const s=SHARED?null:JSON.parse(localStorage.getItem(KEY));if(valid(s))S=fill(s)}catch(e){}
-const save=()=>{if(SHARED)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let hist=[];const remember=()=>{const s=JSON.stringify(S);if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>60)hist.shift()}};
+let future=[],mark='',travelling=false;
+const save=()=>{if(!travelling&&future.length&&JSON.stringify(S)!==mark)future.length=0;arrows();if(SHARED)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let hist=[];const remember=()=>{const s=JSON.stringify(S);if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>60)hist.shift()}arrows()};
+function arrows(){const u=$('undo'),r=$('redo');u.classList.toggle('off',!hist.length);r.classList.toggle('off',!future.length)}
 let tab='base',sel=null,prop='w',playing=false,pos=0,ac,master;
 
 const stage=$('stage'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -325,7 +337,8 @@ function release(on){for(const i of S.items)if(i.on===on){const v=world(i),f=fra
 function remove(){if(sel===null)return;stop();remember();
  if(sel==='track'){release('track');S.track=null}else if(disc(sel)){release(sel);S.discs=S.discs.filter(d=>d.id!==sel)}else S.items=S.items.filter(i=>i.id!==sel);
  sel=null;refresh();save()}
-function undo(){const s=hist.pop();if(!s)return;stop();S=JSON.parse(s);sel=null;changed()}
+function travel(from,to){const now=JSON.stringify(S);let s;do s=from.pop();while(s===now);if(!s){arrows();return}to.push(now);stop();travelling=true;S=JSON.parse(s);sel=null;changed();travelling=false;mark=JSON.stringify(S);arrows()}
+const undo=()=>travel(hist,future),redo=()=>travel(future,hist);$('redo').onclick=redo;
 $('undo').onclick=undo;$('del').onclick=remove;$('done').onclick=()=>{sel=null;prop=tab==='base'?'w':'c';refresh()};
 $('stand').onclick=()=>{const o=current();if(!o)return;stop();remember();o.stand=o.stand===false;refresh();save()};
 $('lock').onclick=()=>{const o=current();if(!o)return;stop();remember();o.lock=true;sel=null;refresh();save();$('hint').textContent='잠갔어요. 오른쪽 위 ‘잠금’ 버튼에서 풀 수 있어요'};
@@ -350,11 +363,11 @@ $('ticks').onclick=()=>setPref('tick',!prefs.tick);
 $('home').onclick=()=>{yaw=.35;pitch=.55;zoomK=1;closeSettings()};
 applyPrefs();
 $('reset').onclick=()=>{setCurrent(null);closeSettings();stop();remember();S=fresh();sel=null;tab='base';prop='w';changed()};
-addEventListener('keydown',e=>{if(!$('cloud').hidden){if(e.key==='Escape')$('cloud').hidden=true;return}if(SHARED||atHome())return;
+addEventListener('keydown',e=>{if(!$('pick').hidden){if(e.key==='Escape')$('pick').hidden=true;return}if(!$('cloud').hidden){if(e.key==='Escape')$('cloud').hidden=true;return}if(SHARED||atHome())return;
  if(!$('locks').hidden){if(e.key==='Escape')$('locks').hidden=true;return}
  if(!$('settings').hidden){if(e.key==='Escape')closeSettings();return}
  if(!$('picker').hidden){if(e.key==='Escape')closePicker();return}
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();return undo()}
+ if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();return e.shiftKey||e.key.toLowerCase()==='y'?redo():undo()}
  if(e.target.tagName==='INPUT'||sel===null)return;const o=current();
  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();remove()}else if(e.key==='Escape')$('done').click();
  else if(e.key.startsWith('Arrow')&&sel!=='track'){e.preventDefault();stop();remember();const s=Math.sin(yaw),c=Math.cos(yaw),v={ArrowLeft:[-c,s],ArrowRight:[c,-s],ArrowUp:[-s,-c],ArrowDown:[s,c]}[e.key];
@@ -404,7 +417,7 @@ function sound(){halt();audio();bus=ac.createGain();bus.connect(master);src=ac.c
  if(song.mood==='orgel'){const shine=ac.createBiquadFilter();shine.type='highshelf';shine.frequency.value=3000;shine.gain.value=4;src.connect(shine);shine.connect(bus);shine.connect(verb);
   if(song.kind==='file')for(const[m,t]of notes)if(t>=pos)ding(ac,bus,m,ac.currentTime+t-pos,.07)}else src.connect(bus);
  startAt=ac.currentTime-pos;src.start(0,pos);src.onended=()=>{halt();playing=false;pos=0;applyTime();showPlay()}}
-function showPlay(){$('play').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';$('play').setAttribute('aria-label',playing?'일시정지':'재생');for(const i of S.items)pose(meshes.get(i.id),i);ui()}
+function showPlay(){$('play').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';$('play').setAttribute('aria-label',playing?'일시정지':'재생');$('play').dataset.tip=playing?'일시정지':'재생';for(const i of S.items)pose(meshes.get(i.id),i);ui()}
 function toggle(){if(!buffer)return;if(playing){pos=Math.min(dur(),ac.currentTime-startAt);halt();playing=false}else{sel=null;refresh();if(pos>=dur()-.05)pos=0;playing=true;sound()}showPlay()}
 function stop(){if(!playing&&!pos)return;halt();playing=false;pos=0;applyTime();showPlay()}
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -433,6 +446,8 @@ const sb=window.supabase?window.supabase.createClient(SUPA_URL,SUPA_KEY):null;
 let user=null,current_=null,busy=false;try{current_=JSON.parse(localStorage.getItem(CUR))}catch(e){}
 function setCurrent(c){current_=c;try{c?localStorage.setItem(CUR,JSON.stringify(c)):localStorage.removeItem(CUR)}catch(e){}}
 const say=t=>{$('cmsg').textContent=t};
+const nick=()=>String(user&&user.user_metadata&&user.user_metadata.nickname||'').slice(0,16);
+const homeName=()=>{$('mylabel').textContent=nick()?nick()+'님':user?'내 오르골':'로그인'};
 const audioURL=p=>sb.storage.from('songs').getPublicUrl(p).data.publicUrl;
 const TYPES={mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',wav:'audio/wav',aac:'audio/aac',ogg:'audio/ogg',webm:'audio/webm',flac:'audio/flac'};
 async function cloudUI(){const box=$('cbody');box.innerHTML='';if(!sb){say('저장 기능을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.');return}
@@ -440,6 +455,8 @@ async function cloudUI(){const box=$('cbody');box.innerHTML='';if(!sb){say('저�
   btn(box,'구글로 로그인',null,async()=>{if(/KAKAOTALK|Instagram|NAVER|Line\//i.test(navigator.userAgent)){say('이 앱 안의 브라우저에서는 구글 로그인이 막혀요. Chrome이나 Safari에서 열어 주세요.');return}
    try{sessionStorage.setItem('orgel-open','1')}catch(e){}const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HOME}});if(error)say('로그인을 시작하지 못했어요. 잠시 뒤 다시 해 주세요.')}).className='main';return}
  const who=document.createElement('div');who.className='line';const n=document.createElement('small');n.textContent=user.email||'';who.appendChild(n);btn(who,'로그아웃',null,async()=>{await sb.auth.signOut();setCurrent(null)});box.appendChild(who);
+ const nl=document.createElement('label');nl.htmlFor='nick';nl.textContent=nick()?'닉네임':'닉네임을 정해 주세요';const nrow=document.createElement('div');nrow.className='line';const ni=document.createElement('input');ni.id='nick';ni.maxLength=16;ni.placeholder='예: 오상';ni.value=nick();nrow.appendChild(ni);box.append(nl,nrow);
+ btn(nrow,nick()?'바꾸기':'정하기',null,async()=>{const v=ni.value.trim();if(!v){say('닉네임을 입력해 주세요.');ni.focus();return}const{data,error}=await sb.auth.updateUser({data:{nickname:v}});if(error){say('닉네임을 저장하지 못했어요. 다시 해 주세요.');return}user=data.user;homeName();say('이제 ‘'+v+'’님이라고 부를게요.');cloudUI()}).style.flex='none';
  if(!atHome()){const label=document.createElement('label');label.htmlFor='oname';label.textContent='오르골 이름';const input=document.createElement('input');input.id='oname';input.maxLength=40;input.placeholder='예: 겨울 선물';input.value=current_?current_.name:'';box.append(label,input);
  const row=document.createElement('div');row.className='acts';box.appendChild(row);
  btn(row,current_?'덮어쓰기 저장':'저장',null,()=>saveCloud(input.value,!current_)).className='main';
@@ -468,22 +485,25 @@ async function saveCloud(name,asNew){name=name.trim();if(!name){say('이름을 �
  catch(e){if(uploaded)await sb.storage.from('songs').remove([uploaded]);
   say(e.message==='nofile'?'음악 파일을 찾지 못했어요. 노래 탭에서 다시 넣어 주세요.':e.message==='big'?'음악 파일이 10MB보다 커서 저장할 수 없어요.':'저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.'+(e.message?' ('+e.message+')':''))}
  busy=false}
-async function openMine(o){const d=o.data||{};if(!valid(d.design)){say('이 오르골은 열 수 없어요.');return}
- if(hasWork(atHome()?mine:S)&&!confirm('지금 만들던 것 대신 이 오르골을 열까요?'))return;leaveHome();stop();say('여는 중…');
- remember();S=fill(d.design);sel=null;tab='base';changed();
+async function openMine(o,say_){const d=o.data||{},say=say_||(t=>{$('cmsg').textContent=t});if(picking)return;if(!valid(d.design)){say('이 오르골은 열 수 없어요.');return}
+ const home=atHome(),cur=home?mine:S;if(hasWork(cur)&&!saved.some(x=>sameAs(x,cur))&&!sameAs(o,cur)&&!confirm('저장하지 않은 지금 작업이 사라져요. 이 오르골을 열까요?'))return;
+ const target=fill(JSON.parse(JSON.stringify(d.design)));picking=true;say('여는 중…');
+ if(!home){stop();remember();S=target;sel=null;tab='base';changed()}
  const sg=d.song||{},fileId=sg.fileId;song.mood=sg.mood==='orgel'?'orgel':'plain';
  try{if(sg.kind==='file'&&o.audio_path){const res=await fetch(audioURL(o.audio_path));if(!res.ok)throw 0;const ab=await res.arrayBuffer();fileBytes=ab;try{await store('readwrite',s=>s.put(ab,'song'))}catch(e){}
     song.name=String(sg.name||'음악');song.fileId=fileId;ticket++;buffer=trim(await decode(ab.slice(0)));notes=follow(buffer);song.kind='file';note='';saveSong();ui();drawDial()}
    else await choose(TUNES[sg.kind]?sg.kind:'star')}
- catch(e){await choose('star');say('디자인은 열었지만 음악 파일을 불러오지 못했어요.');setCurrent(null);return}
- setCurrent({id:o.id,name:o.name,audio_path:o.audio_path,fileId});say('');$('cloud').hidden=true}
+ catch(e){await choose('star');alert('음악 파일은 불러오지 못했어요. 기본 노래로 열게요.');o=null}
+ picking=false;say('');$('cloud').hidden=$('pick').hidden=true;
+ if(home&&atHome()){const demoS=S;S=mine;remember();S=demoS}
+ setCurrent(o?{id:o.id,name:o.name,audio_path:o.audio_path,fileId}:null);if(home)startAnim('go',target)}
 async function share(o){const{error}=await sb.from('orgels').update({shared:true}).eq('id',o.id);if(error){say('공유 링크를 만들지 못했어요.');return}
  await cloudUI();const url=HOME+'?o='+o.id,box=$('linkbox');box.hidden=false;$('link').value=url;$('link').select();
  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 저장된 모습이 공유돼요.')}catch(e){say('아래 링크를 복사해서 보내 주세요.')}
  if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:o.name,text:'오르골을 선물할게요',url}).catch(()=>{})}
 $('keep').onclick=()=>{stop();$('cloud').hidden=false;$('linkbox').hidden=true;say('');cloudUI()};
 $('cclose').onclick=()=>{$('cloud').hidden=true};$('cloud').onclick=e=>{if(e.target===$('cloud'))$('cloud').hidden=true};
-if(sb&&!SHARED)sb.auth.onAuthStateChange((ev,session)=>{const was=user&&user.id;user=session?session.user:null;if(atHome())$('mylabel').textContent=user?'내 오르골':'로그인';
+if(sb&&!SHARED)sb.auth.onAuthStateChange((ev,session)=>{const was=user&&user.id;user=session?session.user:null;homeName();loadSaved();
  let want=false;try{want=user&&sessionStorage.getItem('orgel-open');if(want)sessionStorage.removeItem('orgel-open')}catch(e){}
  setTimeout(()=>{if(want){$('cloud').hidden=false;cloudUI()}else if(!$('cloud').hidden&&was!==(user&&user.id))cloudUI()},0)});
 
@@ -563,24 +583,44 @@ function playSounds(){try{audio();const t=ac.currentTime;
 function resetGroups(){for(const g of[items,turns]){g.scale.setScalar(1);g.position.y=0}base.scale.set(1,1,1)}
 function showHome(){stop();closeSettings();sel=null;tab='base';anim=null;mine=S;document.body.classList.add('home');document.body.classList.remove('busy','entering');
  S=demo();homeClock=0;resetGroups();stage.style.setProperty('--fade',1);$('intro').style.opacity=1;key.visible=false;
- const work=hasWork(mine),go=$('h-go');go.setAttribute('aria-disabled',!work);setEnabled(hands.go,work);setEnabled(hands.new,true);
+ setEnabled(hands.new,true);goState();loadSaved();
  for(const k of['new','go']){hands[k].visible=true;$('h-'+k).style.opacity='';over[k]=false;hov[k]=0}
- $('note').textContent='';$('mylabel').textContent=user?'내 오르골':'로그인';buildBase();refresh();layout()}
+ $('note').textContent='';homeName();buildBase();refresh();layout()}
 function hideHomeProps(){for(const k in hands)hands[k].visible=false;socket.visible=false;key.visible=true;cam.clearViewOffset();cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix();resetGroups();document.body.classList.remove('busy')}
 function leaveHome(){if(!atHome())return;anim=null;document.body.classList.remove('home');S=mine;sel=null;tab='base';pos=0;yaw=.35;pitch=.55;zoomK=1;hideHomeProps();changed()}
 
 /* ── 손잡이를 골랐을 때 ── */
-function pickHandle(k){if(anim||!atHome())return;
- if(k==='go'&&!hasWork(mine)){$('note').textContent='아직 이어서 만들 작업이 없어요';return}
- if(k==='new'&&hasWork(mine)&&!confirm('만들던 오르골을 지우고 새로 만들까요?'))return;
- let target=mine;if(k==='new'){if(hasWork(mine)){S=mine;remember()}target=fresh();setCurrent(null)}
+let saved=[],loading=null,picking=false;
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort()):x);
+const sameAs=(o,d)=>valid(o.data&&o.data.design)&&canon(fill(JSON.parse(JSON.stringify(o.data.design))))===canon(d);
+function goState(){const on=hasWork(mine||S)||saved.length>0;$('h-go').setAttribute('aria-disabled',!on);setEnabled(hands.go,on)}
+function loadSaved(){if(!user||!sb){saved=[];loading=null;if(atHome()&&!anim)goState();return Promise.resolve()}
+ return loading=(async()=>{try{const{data,error}=await sb.from('orgels').select('id,name,data,audio_path,shared,updated_at').order('updated_at',{ascending:false});if(!error)saved=data.filter(o=>valid(o.data&&o.data.design))}catch(e){}if(atHome()&&!anim)goState()})()}
+/* 목록에 보여 줄 작은 사진 */
+function shot(design){const keepS=S,W=stage.clientWidth,H=stage.clientHeight,vis=[hands.new.visible,hands.go.visible,socket.visible,key.visible];let url='';
+ try{hands.new.visible=hands.go.visible=socket.visible=false;key.visible=true;resetGroups();S=fill(JSON.parse(JSON.stringify(design)));buildBase();refresh();
+  cam.clearViewOffset();cam.aspect=4/3;const d=camDist(S.base,4/3,.8),ty=S.base.h/2+.6;cam.position.set(Math.sin(.35)*Math.cos(.55)*d,ty+Math.sin(.55)*d,Math.cos(.35)*Math.cos(.55)*d);cam.lookAt(0,ty,0);cam.updateProjectionMatrix();
+  R.setSize(192,144,false);R.render(scene,cam);url=R.domElement.toDataURL()}catch(e){}
+ S=keepS;buildBase();refresh();R.setSize(W,H);[hands.new.visible,hands.go.visible,socket.visible,key.visible]=vis;return url}
+function card(title,sub,design,fn){const b=document.createElement('button');b.className='work';const i=document.createElement('img');i.alt='';i.src=shot(design);const t=document.createElement('span'),n=document.createElement('strong'),m=document.createElement('small');n.textContent=title;m.textContent=sub;t.append(n,m);b.append(i,t);b.onclick=fn;$('plist').appendChild(b)}
+function showPicker(){$('plist').innerHTML='';$('pmsg').textContent='';
+ if(hasWork(mine)&&!saved.some(o=>sameAs(o,mine)))card('작업 중인 오르골',current_?'‘'+current_.name+'’에서 저장하지 않은 변경이 있어요':'이 기기에 자동으로 저장돼 있어요',mine,()=>{$('pick').hidden=true;startAnim('go',mine)});
+ for(const o of saved)card(o.name,new Date(o.updated_at).toLocaleDateString('ko-KR')+' 저장',o.data.design,()=>{try{audio()}catch(e){}openMine(o,t=>{$('pmsg').textContent=t})});
+ $('pick').hidden=false}
+$('pclose').onclick=()=>{$('pick').hidden=true};$('pick').onclick=e=>{if(e.target===$('pick'))$('pick').hidden=true};
+function startAnim(k,target){if(anim||!atHome())return;const g=hands[k];
  document.body.classList.add('busy');$('note').textContent='';
  /* 제작 화면에서 무대가 놓일 자리를 미리 재 둔다 */
  const now=S;S=target;sel=null;tab='base';document.body.classList.remove('home');ui();const r=stage.getBoundingClientRect();document.body.classList.add('home');S=now;
- const g=hands[k],from={p:g.position.clone(),q:g.quaternion.clone(),s:g.scale.x};
+ const from={p:g.position.clone(),q:g.quaternion.clone(),s:g.scale.x};
  const sway=((yaw-HOMEYAW+Math.PI)%(Math.PI*2))-Math.PI;
  anim={k,g,from,target,t0:performance.now(),yaw:HOMEYAW+sway,end:{x:r.left,y:r.top,w:r.width,h:r.height},swapped:false,demoB:{...S.base},q:new T.Quaternion()};
  playSounds()}
+async function pickHandle(k){if(anim||picking||!atHome())return;
+ if(k==='go'){picking=true;try{audio()}catch(e){}if(loading)await loading;picking=false;if(!atHome()||anim)return;
+  if(saved.length)showPicker();else if(hasWork(mine))startAnim('go',mine);else $('note').textContent=user?'아직 이어서 만들 작업이 없어요':'로그인하면 저장한 오르골도 이어서 만들 수 있어요';return}
+ if(hasWork(mine)&&!confirm('만들던 오르골을 지우고 새로 만들까요?'))return;
+ if(hasWork(mine)){const demoS=S;S=mine;remember();S=demoS}setCurrent(null);startAnim('new',fresh())}
 for(const k of['new','go']){const b=$('h-'+k);b.onclick=()=>pickHandle(k);
  b.onpointerenter=e=>{if(e.pointerType==='mouse')over[k]=true};b.onpointerleave=()=>over[k]=false;b.onfocus=()=>{if(b.matches(':focus-visible'))over[k]=true};b.onblur=()=>over[k]=false}
 $('mylist').onclick=()=>{if(!anim)$('keep').onclick()};
